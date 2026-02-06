@@ -1,0 +1,52 @@
+CREATE DATABASE earn_tasks;
+USE earn_tasks;
+
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) UNIQUE,
+email VARCHAR(100) UNIQUE,
+password VARCHAR(255),
+points DECIMAL(10,2) DEFAULT 0,
+last_video DATE DEFAULT NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tasks (
+id INT AUTO_INCREMENT PRIMARY KEY,
+title VARCHAR(255),
+description TEXT,
+points DECIMAL(10,2),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE user_tasks (
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+task_id INT,
+completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY (user_id) REFERENCES users(id),
+FOREIGN KEY (task_id) REFERENCES tasks(id)
+);
+
+CREATE TABLE daily_video (
+id INT AUTO_INCREMENT PRIMARY KEY,
+video_url VARCHAR(255),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE withdrawals (
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT,
+amount DECIMAL(10,2),
+status ENUM('pending','paid') DEFAULT 'pending',
+requested_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE owner_earnings (
+id INT AUTO_INCREMENT PRIMARY KEY,
+task_id INT,
+user_id INT,
+earning DECIMAL(10,2),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
